@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress | StudySphere</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{var d=JSON.parse(localStorage.getItem("studysphere_data_v1"));if(d&&d.settings&&d.settings.theme==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/progress.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="../" data-page="progress" data-title="Progress" data-subtitle="See how your study habits add up">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="metric-grid" aria-label="Summary">
+          <article class="card metric"><span>Studied today</span><strong id="cardToday">0m</strong><small>Focus + completed tasks</small></article>
+          <article class="card metric"><span>Last 7 days</span><strong id="cardWeek">0m</strong><small>Weekly study time</small></article>
+          <article class="card metric"><span>This month</span><strong id="cardMonth">0m</strong><small>Monthly study time</small></article>
+          <article class="card metric"><span>Focus sessions</span><strong id="cardSessions">0</strong><small id="cardSessionsSub"></small></article>
+          <article class="card metric"><span>Daily goal</span><strong id="cardGoal">0%</strong><small id="cardGoalSub"></small></article>
+          <article class="card metric"><span>Tasks</span><strong id="cardTasks">0 / 0</strong><small id="cardTasksSub"></small></article>
+        </section>
+
+        <div class="chart-grid">
+          <section class="card chart-card wide">
+            <div class="card-head"><h2>Weekly productivity</h2><span class="card-note">Last 7 days, in minutes</span></div>
+            <div class="chart-wrap"><canvas id="weeklyChart" aria-label="Weekly study minutes chart" role="img"></canvas><p class="chart-empty" id="weeklyChartEmpty" hidden>Study this week to see your chart here.</p></div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="card-head"><h2>Subject distribution</h2></div>
+            <div class="chart-wrap"><canvas id="subjectChart" aria-label="Study time by subject" role="img"></canvas><p class="chart-empty" id="subjectChartEmpty" hidden>Complete a task or focus session to see your subjects.</p></div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="card-head"><h2>Completed vs pending</h2></div>
+            <div class="chart-wrap"><canvas id="taskChart" aria-label="Task status breakdown" role="img"></canvas><p class="chart-empty" id="taskChartEmpty" hidden>Add tasks in the planner to see this chart.</p></div>
+          </section>
+
+          <section class="card chart-card wide">
+            <div class="card-head"><h2>Monthly overview</h2><span class="card-note">Study minutes per day this month</span></div>
+            <div class="chart-wrap"><canvas id="monthChart" aria-label="Monthly study minutes chart" role="img"></canvas><p class="chart-empty" id="monthChartEmpty" hidden>Your month will fill in as you study.</p></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head"><h2>Study activity history</h2><span class="card-note">Last 30 days you studied</span></div>
+          <div class="table-wrap">
+            <table class="history-table" id="historyTable">
+              <thead><tr><th>Date</th><th>Study time</th><th>Focus sessions</th><th>Tasks done</th><th>Daily goal</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <p class="chart-empty" id="historyEmpty" hidden>No study activity yet. Finish a task or a focus session to start your history.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/achievements.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../js/progress.js"></script>
+</body>
+</html>

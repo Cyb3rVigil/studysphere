@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | StudySphere</title>
+  <meta name="description" content="StudySphere is a smart study planner with a Pomodoro timer, progress analytics and streaks.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{var d=JSON.parse(localStorage.getItem('studysphere_data_v1'));if(d&&d.settings&&d.settings.theme==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-root="" data-page="dashboard" data-title="Dashboard" data-subtitle="Your study day at a glance">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <section class="hero card">
+          <div>
+            <h2 id="heroGreeting">Welcome</h2>
+            <p class="hero-date" id="heroDate"></p>
+          </div>
+          <p class="alert-banner" id="overdueAlert" hidden></p>
+        </section>
+
+        <section class="stats-grid" aria-label="Today's numbers">
+          <article class="card stat">
+            <span class="stat-icon" data-icon="clock" data-size="22"></span>
+            <div><span class="stat-label">Study time today</span><strong id="statTime">0m</strong><small id="statTimeSub"></small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon" data-icon="check" data-size="22"></span>
+            <div><span class="stat-label">Tasks completed today</span><strong id="statTasks">0</strong><small id="statTasksSub"></small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon flame" data-icon="flame" data-size="22"></span>
+            <div><span class="stat-label">Study streak</span><strong id="statStreak">0 days</strong><small id="statStreakSub"></small></div>
+          </article>
+          <article class="card stat">
+            <span class="stat-icon" data-icon="target" data-size="22"></span>
+            <div><span class="stat-label">Daily goal</span><strong id="statGoal">0%</strong><small id="statGoalSub"></small></div>
+          </article>
+        </section>
+
+        <div class="dash-grid">
+          <div class="dash-col">
+            <section class="card">
+              <div class="card-head">
+                <h2>Today's study schedule</h2>
+                <span class="card-note" id="scheduleCount"></span>
+              </div>
+              <ul class="schedule-list" id="scheduleList"></ul>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2>Weekly productivity</h2>
+                <span class="card-note" id="weekTotal"></span>
+              </div>
+              <div class="week-chart" id="weekChart" role="img" aria-label="Study minutes for the last seven days"></div>
+              <p class="hint" id="weekGoalNote"></p>
+            </section>
+          </div>
+
+          <div class="dash-col">
+            <section class="card goal-card">
+              <div class="card-head"><h2>Daily study goal</h2></div>
+              <div class="ring-wrap">
+                <svg viewBox="0 0 160 160" class="ring" role="img" aria-label="Daily goal progress">
+                  <circle class="ring-track" cx="80" cy="80" r="68"></circle>
+                  <circle class="ring-value" id="ringValue" cx="80" cy="80" r="68" transform="rotate(-90 80 80)"></circle>
+                </svg>
+                <div class="ring-center"><strong id="ringPercent">0%</strong><span id="ringDetail"></span></div>
+              </div>
+            </section>
+
+            <section class="card quick-timer">
+              <div class="card-head"><h2>Pomodoro timer</h2></div>
+              <p class="hint">Pick a mode and jump straight into the timer.</p>
+              <div class="quick-modes">
+                <a class="chip" id="quickFocus" href="#">Focus 25</a>
+                <a class="chip" id="quickShort" href="#">Short break 5</a>
+                <a class="chip" id="quickLong" href="#">Long break 15</a>
+              </div>
+              <p class="hint">Durations follow your timer settings.</p>
+            </section>
+
+            <section class="card reminder">
+              <span class="reminder-icon" data-icon="zap" data-size="22"></span>
+              <div>
+                <h2>Today's reminder</h2>
+                <p id="quoteText"></p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

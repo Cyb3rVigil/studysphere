@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achievements | StudySphere</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{var d=JSON.parse(localStorage.getItem("studysphere_data_v1"));if(d&&d.settings&&d.settings.theme==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/achievements.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="../" data-page="achievements" data-title="Achievements" data-subtitle="Earn badges and keep your streak alive">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <section class="ach-stats" id="achStats" aria-label="Streak summary"></section>
+
+        <section class="card">
+          <div class="card-head"><h2>Badges</h2></div>
+          <div class="badge-grid" id="badgeGrid"></div>
+        </section>
+
+        <div class="ach-two">
+          <section class="card">
+            <div class="card-head"><h2>Streak calendar</h2><span class="card-note">Last 28 days</span></div>
+            <div id="streakStrip"></div>
+            <p class="hint" id="streakNote"></p>
+            <p class="hint">A day counts when you complete a task or a focus session on that calendar date.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Study milestones</h2></div>
+            <div id="milestoneList"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/achievements.js"></script>
+</body>
+</html>

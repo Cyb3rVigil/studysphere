@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Timer | StudySphere</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{var d=JSON.parse(localStorage.getItem("studysphere_data_v1"));if(d&&d.settings&&d.settings.theme==="dark")document.documentElement.dataset.theme="dark";}catch(e){}</script>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/focus.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-root="../" data-page="focus" data-title="Focus Timer" data-subtitle="Work in focused Pomodoro sessions">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="focus-layout">
+
+          <section class="card timer-card" id="timerCard" data-mode="focus">
+            <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+              <button class="mode-tab active" role="tab" type="button" data-mode="focus" aria-selected="true">Focus</button>
+              <button class="mode-tab" role="tab" type="button" data-mode="short" aria-selected="false">Short break</button>
+              <button class="mode-tab" role="tab" type="button" data-mode="long" aria-selected="false">Long break</button>
+            </div>
+
+            <div class="timer-ring">
+              <svg viewBox="0 0 260 260" role="img" aria-label="Countdown progress">
+                <circle class="track" cx="130" cy="130" r="115"></circle>
+                <circle class="progress" id="ringProgress" cx="130" cy="130" r="115" transform="rotate(-90 130 130)"></circle>
+              </svg>
+              <div class="timer-center">
+                <span id="modeLabel">Focus</span>
+                <strong id="timeDisplay" role="timer" aria-live="off">25:00</strong>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button class="btn btn-primary btn-lg" id="startBtn" type="button">Start</button>
+              <button class="btn btn-ghost btn-lg" id="resetBtn" type="button">Reset</button>
+            </div>
+
+            <div class="field subject-pick">
+              <label for="sessionSubject">Studying</label>
+              <select id="sessionSubject"><option value="General">General</option></select>
+            </div>
+            <p class="hint center">Finished focus sessions are saved automatically to your progress.</p>
+          </section>
+
+          <div class="side-col">
+            <section class="card">
+              <h2>Today</h2>
+              <div class="today-stats">
+                <div><strong id="todaySessions">0</strong><span>Focus sessions</span></div>
+                <div><strong id="todayMinutes">0m</strong><span>Focused time</span></div>
+              </div>
+              <div class="cycle-dots" id="cycleDots" aria-hidden="true"></div>
+              <p class="hint" id="cycleNote"></p>
+            </section>
+
+            <section class="card">
+              <h2>Timer settings</h2>
+              <form id="durationForm" novalidate>
+                <div class="field-row three">
+                  <div class="field"><label for="durFocus">Focus (min)</label><input type="number" id="durFocus" min="1" max="180" step="1"></div>
+                  <div class="field"><label for="durShort">Short (min)</label><input type="number" id="durShort" min="1" max="60" step="1"></div>
+                  <div class="field"><label for="durLong">Long (min)</label><input type="number" id="durLong" min="1" max="120" step="1"></div>
+                </div>
+                <p class="field-error" id="durError" role="alert"></p>
+                <button class="btn btn-primary btn-sm" type="submit">Save durations</button>
+              </form>
+
+              <div class="timer-options">
+                <label class="check-row" for="soundToggle"><input type="checkbox" id="soundToggle"><span>Play a sound when a session ends</span></label>
+                <button class="btn btn-ghost btn-sm" id="testSound" type="button">Test sound</button>
+                <div class="notify-row">
+                  <button class="btn btn-ghost btn-sm" id="notifyBtn" type="button">Enable notifications</button>
+                  <span class="hint" id="notifyStatus"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2>Recent sessions</h2>
+              <ul class="recent-list" id="recentSessions"></ul>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/achievements.js"></script>
+  <script src="../js/timer.js"></script>
+</body>
+</html>
